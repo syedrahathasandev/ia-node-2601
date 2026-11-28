@@ -209,15 +209,15 @@ export const updateTodo = async (req, res) => {
 
 //TOGGLE TODO by ID- PATCH API
 
-export const toggleTodo = async (req, res) => {
-    try {
-        const { id } = req.params;
+// export const toggleTodo = async (req, res) => {
+//     try {
+//         const { id } = req.params;
 
-    } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: "Internal Server Error",
-            error: error.message,
-        })
-    }
-};
+//     } catch (error) {
+//         return res.status(500).json({
+//             success: false,
+//             message: "Internal Server Error",
+//             error: error.message,
+//         })
+//     }
+// };
