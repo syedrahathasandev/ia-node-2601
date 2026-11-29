@@ -1,10 +1,11 @@
 import todo from "../models/Todo.js";
 import mongoose from "mongoose";
+import { asyncHandler } from "../middlewares/asyncHandler.js";
 
 // Create todo
 
-export const createTodo = async (req, res) => {
-    try {
+export const createTodo = asyncHandler(async (req, res) => {
+
         const newTodo = await todo.create({
             todo: req.body.todo
         })
@@ -12,19 +13,11 @@ export const createTodo = async (req, res) => {
             message: "Todo Created Successfully",
             data: newTodo
         });
-    }
-    catch (e) {
-        return res.status(500).json({
-            message: "Failed to Created Todo ",
-            error: e.message,
-        });
-    }
-}
+})
 
 // Update todo
 
-export const updateTodo = async (req, res) => {
-    try {
+export const updateTodo = asyncHandler(async (req, res) => {
         const updateTodo = await todo.findByIdAndUpdate(
             req.params.id,
             {
@@ -45,20 +38,14 @@ export const updateTodo = async (req, res) => {
             message: "Todo Update Successfully",
             data: updateTodo,
         });
-    }
-    catch (e) {
-        return res.status(500).json({
-            message: "failed update todo",
-            error: e.message,
-        });
-    }
-}
+
+})
 
 
 //Get todo
 
-export const getTodo = async (req, res) => {
-    try {
+export const getTodo = asyncHandler(async (req, res) => {
+
         const { search, sort, page = 1, limit = 20 } = req.query;
         let query = {};
 
@@ -93,19 +80,12 @@ export const getTodo = async (req, res) => {
             limit: Number(limit),
             data: todos,
         });
-    }
-    catch (e) {
-        return res.status(500).json({
-            message: "failed load todo",
-            error: e.message,
-        });
-    }
-}
+})
 
 //Delete todo
 
-export const deleteTodo = async (req, res) => {
-    try {
+export const deleteTodo = asyncHandler(async (req, res) => {
+    
         const deleteTodo = await todo.findByIdAndDelete(req.params.id);
         if (!deleteTodo) {
             return res.status(404).json({
@@ -117,19 +97,12 @@ export const deleteTodo = async (req, res) => {
             message: "Todo Delete Successfully",
             data: deleteTodo,
         });
-    }
-    catch (e) {
-        return res.status(500).json({
-            message: "failed delete todo",
-            error: e.message,
-        });
-    }
-}
+})
 
 //Get Todo by ID  - get API
 
-export const getTodoById = async (req, res) => {
-    try {
+export const getTodoById = asyncHandler(async (req, res) => {
+
         const { id } = req.params;
 
         //Validate ID based on mongoose
@@ -156,22 +129,13 @@ export const getTodoById = async (req, res) => {
             message: "Todo fetched successfully",
             data: todo,
         })
-
-    } catch (e) {
-        return res.status(500).json({
-            success: false,
-            message: "Internal Server Error",
-            error: e.message,
-        });
-    }
-}
+})
 
 
 //Upadte Todo by ID- PUT API
 
-export const updateTodoPut = async (req, res) => {
+export const updateTodoPut = asyncHandler(async (req, res) => {
 
-    try {
         const { id } = req.params;
         const { title, description } = req.body;
 
@@ -198,19 +162,12 @@ export const updateTodoPut = async (req, res) => {
             { new: true, runValidators: true } // to return the update document
         );
 
-    } catch (error) {
-        return res.status(500).json({
-            success: false,
-            message: "Internal Server Error",
-            error: e.message,
-        });
-    }
-};
+})
 
 //TOGGLE TODO by ID- PATCH API
 
-export const toggleTodo = async (req, res) => {
-    try {
+export const toggleTodo = asyncHandler(async (req, res) => {
+
         const { id } = req.params;
 
           //Validate ID based on mongoose
@@ -244,7 +201,17 @@ export const toggleTodo = async (req, res) => {
             data: todo,
         });
 
-    } catch (error) {
+ 
+})
+
+
+// // Delete toido by id- delete api
+
+
+export const deletetodo = async (req , res) => {
+    try{
+
+    }catch (error) {
         return res.status(500).json({
             success: false,
             message: "Internal Server Error",
