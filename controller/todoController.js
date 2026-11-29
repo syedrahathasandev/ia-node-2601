@@ -169,7 +169,7 @@ export const getTodoById = async (req, res) => {
 
 //Upadte Todo by ID- PUT API
 
-export const updateTodo = async (req, res) => {
+export const updateTodoPut = async (req, res) => {
 
     try {
         const { id } = req.params;
@@ -212,6 +212,37 @@ export const updateTodo = async (req, res) => {
 export const toggleTodo = async (req, res) => {
     try {
         const { id } = req.params;
+
+          //Validate ID based on mongoose
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid Todo ID",
+            });
+        }
+
+        //Get current todo 
+
+        const todo = await Todo.findById(id);
+
+        //If todo not found
+        if (!todo) {
+            return res.status(404).json({
+                success: false,
+                message: "Todo not found",
+            });
+        }
+
+        //Flip the isCompleted field
+        todo.isCompleted = !todo.isCompleted;
+
+        await todo.save();
+
+          return res.status(200).json({
+            success: true,
+            message: "Todo toggled successfully",
+            data: todo,
+        });
 
     } catch (error) {
         return res.status(500).json({
