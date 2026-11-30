@@ -6,7 +6,7 @@ import mongoose from "mongoose";
 const connectDb = async() => {
     try{
         mongoose.connect(
-            "mongodb+srv://syedrahatdev_db_user:bainchod@cluster0.t6wcccx.mongodb.net/todos"
+            "mongodb+srv://syedrahatdev_db_user:@cluster0.t6wcccx.mongodb.net/todos"
         )
         console.log("mongoDB Connected");
 
